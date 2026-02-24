@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spencer Johnston — Coming Soon</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,700&family=DM+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #141414;
+    --fg: #e8e4de;
+    --accent: #7eb8a4;
+    --muted: #3a3a3a;
+    --mid: #777;
+  }
+
+  html, body { height: 100%; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 2.5rem 3rem;
+    overflow: hidden;
+  }
+
+  /* Animated background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--muted) 1px, transparent 1px),
+      linear-gradient(90deg, var(--muted) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.12;
+    z-index: 0;
+    animation: gridDrift 20s linear infinite;
+  }
+
+  @keyframes gridDrift {
+    from { background-position: 0 0; }
+    to { background-position: 60px 60px; }
+  }
+
+  /* Glow orb */
+  body::after {
+    content: '';
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,245,90,0.08) 0%, transparent 70%);
+    top: -100px;
+    right: -100px;
+    z-index: 0;
+    animation: pulse 6s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulse {
+    from { transform: scale(1); opacity: 0.6; }
+    to { transform: scale(1.15); opacity: 1; }
+  }
+
+  header, main, footer { position: relative; z-index: 1; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 0 2rem;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: slideUp 0.6s ease forwards;
+    animation-delay: 0.2s;
+  }
+
+  .headline {
+    font-family: 'Fraunces', serif;
+    font-weight: 800;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    animation: slideUp 0.6s ease forwards;
+    animation-delay: 0.4s;
+  }
+
+  .headline span {
+    display: block;
+    color: var(--accent);
+    -webkit-text-stroke: 0px;
+  }
+
+  .headline .outline {
+    -webkit-text-stroke: 1px var(--fg);
+    color: transparent;
+  }
+
+  .desc {
+    max-width: 420px;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--mid);
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: slideUp 0.6s ease forwards;
+    animation-delay: 0.6s;
+  }
+
+  .links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: slideUp 0.6s ease forwards;
+    animation-delay: 0.8s;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid;
+    transition: all 0.2s;
+  }
+
+  .links a.primary {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    font-weight: 400;
+  }
+
+  .links a.primary:hover {
+    background: transparent;
+    color: var(--accent);
+  }
+
+  .links a.secondary {
+    color: var(--fg);
+    border-color: var(--muted);
+  }
+
+  .links a.secondary:hover {
+    border-color: var(--fg);
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 2rem;
+    border-top: 1px solid var(--muted);
+    opacity: 0;
+    animation: slideUp 0.6s ease forwards;
+    animation-delay: 1s;
+  }
+
+  .disciplines {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .disciplines span {
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  .music-link {
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .music-link:hover { color: var(--fg); }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo">Spencer Johnston</div>
+    <div class="status"><div class="dot"></div> In Development</div>
+  </header>
+
+  <main>
+    <p class="eyebrow">AI Governance &amp; Ethics</p>
+    <h1 class="headline">
+      <span>Something</span>
+      <span class="outline">Considered</span>
+      <span>Is Coming.</span>
+    </h1>
+    <p class="desc">Writing and thinking at the intersection of data, philosophy, and AI governance. A portfolio and blog — arriving soon.</p>
+    <nav class="links">
+      <a href="mailto:spencer@spencerjohnston.ca" class="primary">Get in Touch</a>
+      <a href="https://linkedin.com/in/spencerpjohnston" target="_blank" class="secondary">LinkedIn</a>
+    </nav>
+  </main>
+
+  <footer>
+    <div class="disciplines">
+      <span>Data Analysis</span>
+      <span>AI Ethics</span>
+      <span>Philosophy</span>
+    </div>
+    <a href="https://spencerjay.ca" class="music-link">Also a musician →</a>
+  </footer>
+</body>
+</html>
